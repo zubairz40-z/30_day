@@ -1,0 +1,98 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-calm: var(--calm);
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: ui-serif, 'New York', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+}
+
+:root {
+  --bg: #faf8f4;
+  --surface: #ffffff;
+  --sunken: #f3f0ea;
+  --ink: #2a2b2a;
+  --muted: #6b6c69;
+  --faint: #a3a39e;
+  --line: #e8e4dc;
+  --accent: #3d8a5c;
+  --accent-ink: #2f6e49;
+  --accent-soft: #e6f0e9;
+  --calm: #eef3ef;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #141514;
+  --surface: #1e201e;
+  --sunken: #191a19;
+  --ink: #ebe9e4;
+  --muted: #a3a59f;
+  --faint: #6c6e69;
+  --line: #2e312e;
+  --accent: #5bae80;
+  --accent-ink: #7cc49a;
+  --accent-soft: #23332a;
+  --calm: #18201b;
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  text-size-adjust: 100%;
+  overscroll-behavior-y: none;
+}
+
+body {
+  min-height: 100dvh;
+}
+
+/* iOS zooms into inputs smaller than 16px; keep them at 16px. */
+input,
+textarea,
+select {
+  font-size: 16px;
+}
+
+textarea {
+  field-sizing: content;
+}
+
+.pt-safe { padding-top: max(env(safe-area-inset-top), 0px); }
+.pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+
+.fade-in { animation: fade-in 220ms ease-out both; }
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+.breathe { animation: breathe 10s ease-in-out infinite; }
+@keyframes breathe {
+  0%, 100% { transform: scale(0.72); }
+  40% { transform: scale(1); }
+  50% { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in, .breathe { animation: none; }
+  * { transition: none !important; }
+}
+
+input[type='time']::-webkit-date-and-time-value { text-align: left; }
